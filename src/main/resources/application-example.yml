@@ -1,0 +1,17 @@
+spring:
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/student_manager?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root  # 请修改为你的数据库用户名
+    password: your_password_here  # 请修改为你的数据库密码
+
+# 服务器配置
+server:
+  port: 8080
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开发环境可开启SQL日志

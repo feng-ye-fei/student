@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>修改学生</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        form input[type="hidden"] {
+            display: none;
+        }
+
+        form input[type="text"],
+        form input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        form br {
+            display: none;
+        }
+
+        form > * {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        button[type="button"] {
+            width: 100%;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button[type="button"]:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+
+<h1>修改学生信息</h1>
+
+<form id="editForm">
+    <!-- 隐藏域，存放ID，用户看不见 -->
+    <input type="hidden" name="id">
+
+    姓名：<input name="name"><br>
+    学号：<input name="sno"><br>
+    性别：<input name="sex"><br>
+    年龄：<input name="age" type="number"><br>
+    班级：<input name="clazz"><br>
+
+    <button type="button" onclick="updateStudent()">保存修改</button>
+</form>
+
+<script>
+    // 页面一打开，就执行
+    window.onload = function () {
+        // 1. 从地址栏获取 id  ?id=1
+        let id = new URLSearchParams(location.search).get("id");
+
+        // 2. 根据id去后端查询学生详情
+        axios.get("http://localhost:8080/student/" + id)
+            .then(res => {
+                let stu = res.data;
+
+                // 3. 把数据回填到表单里
+                let form = document.getElementById("editForm");
+                form.id.value = stu.id;
+                form.name.value = stu.name;
+                form.sno.value = stu.sno;
+                form.sex.value = stu.sex;
+                form.age.value = stu.age;
+                form.clazz.value = stu.clazz;
+            });
+    }
+
+    // 保存修改方法
+    function updateStudent() {
+        let form = document.getElementById("editForm");
+
+        // 组装表单数据
+        let data = {
+            id: form.id.value,
+            name: form.name.value,
+            sno: form.sno.value,
+            sex: form.sex.value,
+            age: form.age.value,
+            clazz: form.clazz.value
+        };
+
+        // 发送 PUT 修改请求
+        axios.put("http://localhost:8080/student", data)
+            .then(() => {
+                alert("修改成功！");
+                location.href = "index.html";
+            });
+    }
+</script>
+
+</body>
+</html>

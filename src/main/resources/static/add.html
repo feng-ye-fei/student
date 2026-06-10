@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>新增学生</title>
+    <!-- 引入axios，必须写！ -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        form label {
+            display: inline-block;
+            width: 80px;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        form input[type="text"],
+        form input[type="number"] {
+            width: calc(100% - 90px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        form br {
+            display: none;
+        }
+
+        form > * {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        button[type="button"] {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button[type="button"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>新增学生</h1>
+
+    <form id="addForm">
+        姓名：<input name="name"><br>
+        学号：<input name="sno"><br>
+        性别：<input name="sex"><br>
+        年龄：<input name="age" type="number"><br>
+        班级：<input name="clazz"><br>
+
+        <button type="button" onclick="addStudent()">提交保存</button>
+    </form>
+
+    <script>
+        function addStudent() {
+            // 1. 获取表单里用户输入的所有数据
+            let form = document.getElementById("addForm");
+
+            // 2. 把数据打包成 JSON
+            let data = {
+                name: form.name.value,
+                sno: form.sno.value,
+                sex: form.sex.value,
+                age: form.age.value,
+                clazz: form.clazz.value
+            };
+
+            // 3. 发送 POST 请求给后端，新增学生
+            axios.post("http://localhost:8080/student", data)
+                .then(function (res) {
+                    alert("新增成功！");
+                    location.href = "index.html"; // 跳回列表
+                });
+        }
+    </script>
+
+</body>
+</html>
